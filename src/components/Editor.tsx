@@ -37,6 +37,7 @@ const CTRL_K = 2048 | 41; // KeyMod.CtrlCmd | KeyCode.KeyK  (Cursor inline edit)
 const CTRL_L = 2048 | 42; // KeyMod.CtrlCmd | KeyCode.KeyL  (Cursor chat with selection)
 const ALT_LEFT = 512 | 15;  // KeyMod.Alt | KeyCode.LeftArrow
 const ALT_RIGHT = 512 | 17; // KeyMod.Alt | KeyCode.RightArrow
+const TAB_KEY = 2; // KeyCode.Tab
 
 interface EditorProps {
     tabId?: string; // if provided, override activeTabId (for split pane)
@@ -76,7 +77,7 @@ const Editor: React.FC<EditorProps> = React.memo(({ tabId: forcedTabId }) => {
         editor.addCommand(CTRL_S, () => saveActiveFile());
 
         // ── Tab to accept Ghost Text (inline AI completion) ────────────────
-        editor.addCommand(monaco.KeyCode.Tab, () => {
+        editor.addCommand(TAB_KEY, () => {
             // Check if there's an inline completion to accept
             const inlineSuggestions = (editor as any).getInlineCompletions?.();
             if (inlineSuggestions && inlineSuggestions.items?.length > 0) {
@@ -750,7 +751,7 @@ const Editor: React.FC<EditorProps> = React.memo(({ tabId: forcedTabId }) => {
                 language={activeTab.language}
                 value={activeFilePendingChange ? activeFilePendingChange.newContent : activeTab.content}
                 onMount={handleMount}
-                onChange={(value) => { handleChange(value); handleChangeLsp(value); }}
+                onChange={(value, ev) => { handleChange(value, ev); handleChangeLsp(value); }}
                 loading={<div className="editor-loading" style={{ background: 'var(--vscode-editor-background)', color: 'var(--vscode-editor-foreground)', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', opacity: 0.5 }}>Loading IDE Editor Assets...</div>}
                 options={{
                     fontSize: 13,

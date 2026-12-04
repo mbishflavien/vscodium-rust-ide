@@ -29,7 +29,7 @@ const AiriConversation: React.FC = () => {
     const saved = localStorage.getItem('airi_conversations');
     if (saved) {
       const history = JSON.parse(saved);
-      setMessages(history.map((h: any) => ({
+      setMessages(history.map((h: any) => [{
         role: 'user' as const,
         text: h.user,
         timestamp: h.timestamp,
@@ -38,7 +38,7 @@ const AiriConversation: React.FC = () => {
         text: h.airi,
         timestamp: h.timestamp,
         emotion: h.emotion,
-      })).flat());
+      }]).flat());
     }
 
     // Listen for AIRI ambient speech

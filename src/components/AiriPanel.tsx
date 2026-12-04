@@ -518,7 +518,7 @@ export const AiriPanel: React.FC<AiriPanelProps> = ({ className, style, scale, y
                             ref={iframeRef}
                             src={url}
                             allow="autoplay; microphone; camera"
-                            allowtransparency="true"
+                            allowTransparency
                             style={{ width: '100%', height: '100%', border: 'none', opacity: isAiriLoading ? 0 : 1, background: 'transparent' }}
                             onLoad={() => setAiriLoading(false)}
                         />
