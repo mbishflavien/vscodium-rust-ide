@@ -396,7 +396,7 @@ export class AIRIDigitalLife {
 
     // Speak announcement if voice is available
     import('../voice').then(({ speak }) => {
-      speak(message, 'excited', 10);
+      speak(message);
     }).catch(() => {});
   }
 

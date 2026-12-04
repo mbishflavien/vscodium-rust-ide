@@ -5,7 +5,7 @@
  */
 
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRM } from '@pixiv/three-vrm';
 
 export interface AvatarState {
@@ -300,6 +300,20 @@ export class AIRIVRMAvatar {
         break;
     }
 
+  }
+
+  /**
+   * Set avatar expression from a mood/emotion string (falls back to neutral
+   * when it doesn't match a known avatar emotion)
+   */
+  setExpression(expression: string): void {
+    const validEmotions: AvatarEmotion[] = [
+      'neutral', 'happy', 'excited', 'thinking', 'concerned', 'tired', 'focused', 'surprised'
+    ];
+    const emotion = validEmotions.includes(expression as AvatarEmotion)
+      ? (expression as AvatarEmotion)
+      : 'neutral';
+    this.setEmotion(emotion);
   }
 
   /**

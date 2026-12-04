@@ -262,6 +262,18 @@ export class AIRIVoiceInteraction {
     }
 
     /**
+     * Speak as AIRI through the voice system
+     */
+    async speak(text: string): Promise<void> {
+        this.state.speaking = true;
+        try {
+            await speak(text);
+        } finally {
+            this.state.speaking = false;
+        }
+    }
+
+    /**
      * Get current state
      */
     getState(): VoiceInteractionState {
