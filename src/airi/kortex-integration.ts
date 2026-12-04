@@ -17,6 +17,7 @@
 import { invoke } from '../tauri_bridge';
 import { airiConsciousness } from './consciousness';
 import { airiMemory } from './memory';
+import type { MemoryType } from './memory';
 
 export interface KortexMemoryState {
     /** The 1536-dim gist token (1-token consciousness) */
@@ -144,7 +145,7 @@ export class AIRIKortexIntegration {
         experience: string,
         emotion: 'joy' | 'sadness' | 'fear' | 'anger' | 'surprise' | 'neutral',
         intensity: number = 1.0,
-        category: string = 'episodic'
+        category: MemoryType = 'episodic'
     ): Promise<boolean> {
         if (!this.isLoaded) {
             await this.load();

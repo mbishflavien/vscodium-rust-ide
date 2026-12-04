@@ -26,7 +26,14 @@ export type MemoryType =
   | 'conversation' // Dialog history
   | 'observation' // Learnings from environment
   | 'achievement' // Accomplishments
-  | 'goal';       // Objectives, plans
+  | 'goal'        // Objectives, plans
+  | 'ambition_completed'
+  | 'ambitions_state'
+  | 'security_knowledge'
+  | 'shared_experience'
+  | 'relationship_milestone'
+  | 'evolution_success'
+  | 'evolution_failure';
 
 export interface MemoryIndex {
   memories: Memory[];
@@ -79,7 +86,7 @@ export class AIRIMemorySystem {
   /**
    * Load memories from MEMORY.md
    */
-  private async loadMemories(): Promise<void> {
+  async loadMemories(): Promise<void> {
     try {
       const content = await invoke<string>('read_file', { path: this.memoryPath });
       this.cachedMarkdown = content;
@@ -271,6 +278,31 @@ export class AIRIMemorySystem {
 
   async getRecentActions(limit: number = 10): Promise<any[]> {
     return [];
+  }
+
+  /**
+   * Get the total number of known memories
+   */
+  getMemoryCount(): number {
+    return this.memoryIndex.totalMemories;
+  }
+
+  /**
+   * Flush the current memory state to MEMORY.md
+   */
+  async saveMemories(): Promise<void> {
+    await invoke('write_file', { path: this.memoryPath, content: this.cachedMarkdown });
+  }
+
+  /**
+   * Search memories by content or tags
+   */
+  async search(query: string, limit: number = 10): Promise<Memory[]> {
+    const q = query.toLowerCase();
+    return this.memoryIndex.memories
+      .filter(m => m.content.toLowerCase().includes(q) || m.tags.some(t => t.toLowerCase().includes(q)))
+      .slice(-limit)
+      .reverse();
   }
 }
 
