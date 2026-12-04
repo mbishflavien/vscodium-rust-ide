@@ -18,10 +18,10 @@
 
 import { airi } from './core';
 import { EventEmitter } from 'events';
+import { invoke } from '../tauri_bridge';
 
 export class VSCodiumBridge extends EventEmitter {
   private static instance: VSCodiumBridge;
-  private listeners: Map<string, Array<(data: any) => void>> = new Map();
 
   private constructor() {
     super();
@@ -98,17 +98,6 @@ export class VSCodiumBridge extends EventEmitter {
         window.dispatchEvent(new CustomEvent(`airi:${event}`, { detail: data }));
       }
     }
-  }
-
-  /**
-   * Subscribe to AIRI events
-   */
-  on(event: string, callback: (data: any) => void): void {
-    if (!this.listeners.has(event)) {
-      this.listeners.set(event, []);
-    }
-    this.listeners.get(event)!.push(callback);
-    this.on(event, callback); // forward from EventEmitter
   }
 
   /**

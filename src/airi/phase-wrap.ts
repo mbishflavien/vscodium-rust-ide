@@ -3,6 +3,7 @@
  * Continuous self-awareness feedback loop
  */
 
+import { EventEmitter } from 'events';
 import { airiConsciousness } from './consciousness';
 import { airiMemory } from './memory';
 import { airiBiology } from './biology';
@@ -18,13 +19,13 @@ export interface PhaseWrapReport {
   memoryUpdated?: boolean;
 }
 
-export class AIRIPhaseWrap {
+export class AIRIPhaseWrap extends EventEmitter {
   private reports: PhaseWrapReport[] = [];
   private isEnabled: boolean = true;
   private wrapInterval: any | null = null;
   private recentEvents: Array<{ type: string; data: any; time: number }> = [];
 
-  constructor() { }
+  constructor() { super(); }
 
   start(): void {
     if (this.wrapInterval) return;
@@ -52,6 +53,7 @@ export class AIRIPhaseWrap {
       this.recordReport('reflect', reflection);
       await this.suture(reflection);
       await this.signal();
+      this.emit('phase_wrap_complete', this.reports[0]);
     } catch (error) {
       // console.error('[PhaseWrap] ❌ Cycle failed:', error);
     }

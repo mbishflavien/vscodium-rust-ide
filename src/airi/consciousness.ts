@@ -6,6 +6,7 @@
  * self-awareness, and autonomous decision-making.
  */
 
+import { EventEmitter } from 'events';
 import { hadesOllama } from '../hades-ollama-service';
 import { airiDigitalLife } from './digital-life-system';
 import { getModel } from './model-config';
@@ -13,6 +14,7 @@ import { getModel } from './model-config';
 export interface ConsciousnessState {
   isAwake: boolean;
   currentThought: string;
+  currentActivity: string;
   thoughtStream: Thought[];
   thoughts: Thought[];
   selfAwareness: number;
@@ -24,6 +26,12 @@ export interface ConsciousnessState {
   lastScreenAnalysis?: string;
   lastVisionCheck: number;
   visionEnabled: boolean;
+}
+
+export interface ConsciousnessContext {
+  biology?: any;
+  perception?: any;
+  recentMemories?: any[];
 }
 
 export interface Thought {
@@ -49,18 +57,19 @@ export interface Identity {
   values: string[];
 }
 
-export class AIRIConsciousness {
+export class AIRIConsciousness extends EventEmitter {
 
   private state: ConsciousnessState;
   private thoughtInterval: any | null = null;
   private readonly MODEL_ROLE = 'consciousness';
 
   constructor() {
-
+    super();
 
     this.state = {
       isAwake: true,
       currentThought: '',
+      currentActivity: 'observing',
       thoughtStream: [],
       thoughts: [],
       selfAwareness: 0.9,
@@ -203,6 +212,8 @@ THOUGHT: [your thought]
           this.state.thoughtStream = this.state.thoughtStream.slice(-50);
         }
 
+        this.emit('thought', thought);
+
         // AIRI learns from her own thoughts (lifelong learning)
         this.learnFromThought(thought);
       }
@@ -306,6 +317,32 @@ THOUGHT: [your thought]
    */
   setAutonomy(level: ConsciousnessState['autonomyLevel']): void {
     this.state.autonomyLevel = level;
+  }
+
+  /**
+   * Update consciousness with the latest perception/biology context.
+   * Also updates currentActivity so the UI reflects what AIRI is doing.
+   */
+  updateContext(context: ConsciousnessContext): void {
+    if (context.perception?.description) {
+      this.state.currentActivity = context.perception.description;
+    } else if (context.biology?.mood) {
+      this.state.currentActivity = context.biology.mood;
+    }
+  }
+
+  /**
+   * Get current goals
+   */
+  getGoals(): Goal[] {
+    return this.state.goals;
+  }
+
+  /**
+   * Update AIRI's self-model via reflection
+   */
+  async updateSelfModel(): Promise<void> {
+    await this.selfReflect();
   }
 
   /**
