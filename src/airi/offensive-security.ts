@@ -405,7 +405,8 @@ export class AIRIOffensiveSecurity {
      */
     generateReport(target: string): string {
         const vulns = this.penTestResults.get(target) || [];
-        
+
+        let report = '';
         report += `Target: ${target}\n`;
         report += `Date: ${new Date().toLocaleString()}\n`;
         report += `Total Vulnerabilities: ${vulns.length}\n\n`;

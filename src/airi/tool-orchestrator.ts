@@ -215,7 +215,7 @@ export class AIRIToolOrchestrator {
             return 'Scan not found';
         }
 
-        
+        let report = '';
         report += `Target: ${scan.target}\n`;
         report += `Date: ${new Date(scan.startTime).toLocaleString()}\n`;
         report += `Tools Used: ${scan.tools.join(', ')}\n`;
