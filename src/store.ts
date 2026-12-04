@@ -459,6 +459,7 @@ interface AppState {
     setIsAgentThinking: (isThinking: boolean) => void;
     setIsAgentPaused: (paused: boolean) => void;
     setEmulatorPosition: (pos: 'android' | 'iphone') => void;
+    setEmulatorPanelPosition: (position: 'android' | 'iphone') => void;
     setYoloMode: (enabled: boolean) => void;
     setAgentUiMode: (mode: 'chat' | 'airi') => void;
     setAgentCurrentAction: (action: string | null) => void;

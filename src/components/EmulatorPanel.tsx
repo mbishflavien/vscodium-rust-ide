@@ -20,8 +20,9 @@ interface RunningEmulator {
 const EmulatorPanel: React.FC = () => {
     const activeDevice = useStore(state => state.activeDevice);
     const setActiveDevice = useStore(state => state.setActiveDevice);
-    const emulatorPosition = useStore(state => state.emulatorPanelPosition);
-    const setEmulatorPosition = useStore(state => state.setEmulatorPanelPosition);
+    // Panel docking side (left/right/hidden) is purely local UI state - it's
+    // independent of which emulator (android/iphone) is active in the store.
+    const [emulatorPosition, setEmulatorPosition] = useState<'left' | 'right' | 'hidden'>('left');
     
     const scrcpyContainerRef = useRef<HTMLDivElement>(null);
     const scrcpyInstance = useRef<ScrcpyEmbed | null>(null);
