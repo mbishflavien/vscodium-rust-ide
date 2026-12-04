@@ -211,6 +211,24 @@ export class AIRISelfHealing {
   }
 
   /**
+   * Record a runtime error detected elsewhere (e.g. a failed autonomous action)
+   */
+  detectError(error: any, context?: any): void {
+    const issue: HealthIssue = {
+      id: `issue_${Date.now()}`,
+      severity: 'serious',
+      type: 'runtime_error',
+      location: context?.type || 'autonomous_action',
+      description: error?.message || String(error),
+      detectedAt: Date.now(),
+      status: 'active',
+    };
+
+    this.state.activeIssues.push(issue);
+    this.calculateHealthScores();
+  }
+
+  /**
    * Get health status
    */
   getStatus(): HealthState {

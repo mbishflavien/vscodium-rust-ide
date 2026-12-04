@@ -349,6 +349,30 @@ Relevant tags or concepts:
   }
 
   /**
+   * Learn from a completed autonomous action
+   */
+  async learnFromAction(action: any): Promise<void> {
+    const outcome: LearningEvent['outcome'] = action?.error ? 'failure' : 'success';
+    await this.learnFromEvent(
+      'agent_tool_result',
+      `Action: ${action?.type || 'unknown'}\n${JSON.stringify(action?.context || {})}`,
+      outcome
+    );
+  }
+
+  /**
+   * Identify weaknesses from stored warnings and low-confidence knowledge
+   */
+  async identifyWeaknesses(): Promise<string[]> {
+    const warnings = this.getWarnings().map(w => w.content);
+    const lowConfidence = Array.from(this.knowledgeBase.values())
+      .filter(node => node.confidence < 0.3)
+      .map(node => node.content);
+
+    return [...warnings, ...lowConfidence];
+  }
+
+  /**
    * Get knowledge by type
    */
   getByType(type: KnowledgeType): KnowledgeNode[] {

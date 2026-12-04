@@ -150,7 +150,7 @@ export interface AIRIStatus {
 export class AIRICore {
   private config: AIRIConfig;
   private autonomousAgent: any;
-  private selfHealing: any;
+  public selfHealing: any;
   private selfEvolution: any;
   public actionSystem: any;
   private continuousImprovement: any;
