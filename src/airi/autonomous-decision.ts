@@ -1,8 +1,9 @@
 import { hadesOllama } from '../hades-ollama-service';
 import { getModel } from './model-config';
 import { airiConsciousness } from './consciousness';
+import type { Goal } from './consciousness';
 import { airiBiology } from './biology';
-import { airiSecurity, SecurityMode } from './security-engine';
+import { airiSecurity, type SecurityMode } from './security-engine';
 import { airiSelfLearning } from './self-learning';
 
 export interface Decision {
@@ -324,6 +325,27 @@ List 3-5 likely consequences (both positive and negative).
       ethicalConcerns: [],
       successProbability: 0.5
     }));
+  }
+
+  /**
+   * Decide how to act on a goal - used by the digital brain's autonomous action loop
+   */
+  async decide(goal: Goal): Promise<{ goal: Goal; type: string; context: any; decision: Decision } | null> {
+    const decision = await this.makeDecision(goal.description, [
+      `Make progress on: ${goal.description}`,
+      'Wait and observe',
+    ]);
+
+    if (decision.chosen.action === 'Wait and observe') {
+      return null;
+    }
+
+    return {
+      goal,
+      type: decision.chosen.action,
+      context: { goal, reasoning: decision.reasoning },
+      decision,
+    };
   }
 
   /**

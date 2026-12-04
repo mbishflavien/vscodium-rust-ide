@@ -5,7 +5,7 @@
 
 import { hadesOllama } from '../hades-ollama-service';
 import { getModel } from './model-config';
-import { SecurityMode } from './types';
+import type { SecurityMode } from './types';
 
 export type { SecurityMode };
 

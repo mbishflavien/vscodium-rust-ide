@@ -1,4 +1,4 @@
-import { Mood } from './types';
+import type { Mood } from './types';
 export type { Mood };
 
 export interface BiologyState {
