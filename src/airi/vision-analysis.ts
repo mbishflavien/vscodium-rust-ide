@@ -5,6 +5,7 @@
 
 import { hadesOllama } from '../hades-ollama-service';
 import { getModel } from './model-config';
+import type { VerificationResult } from './vision-system';
 
 export interface ErrorDetectionResult {
   hasError: boolean;
@@ -55,6 +56,58 @@ export class VisionAnalyzer {
         confidence: resp.confidence
       };
     }
+  }
+
+  /**
+   * Verify that an element's color/background matches what's expected
+   */
+  async verifyUIColor(frame: any, expectedColor: string, elementDescription: string): Promise<VerificationResult> {
+    const question = `Look at this IDE screenshot. Does the element described as "${elementDescription}" appear to have the color/background "${expectedColor}"? Reply YES or NO, then briefly describe what you see.`;
+    const resp = await this.analyzeFrame(frame, question);
+    return {
+      passed: /^\s*yes\b/i.test(resp.answer),
+      description: resp.answer,
+      confidence: resp.confidence,
+    };
+  }
+
+  /**
+   * Verify that an element contains the expected text
+   */
+  async verifyText(frame: any, expectedText: string, elementDescription: string): Promise<VerificationResult> {
+    const question = `Look at this IDE screenshot. Does the element described as "${elementDescription}" contain the text "${expectedText}"? Reply YES or NO, then briefly describe what you see.`;
+    const resp = await this.analyzeFrame(frame, question);
+    return {
+      passed: /^\s*yes\b/i.test(resp.answer),
+      description: resp.answer,
+      confidence: resp.confidence,
+    };
+  }
+
+  /**
+   * Verify that an element is visible or hidden, as expected
+   */
+  async verifyVisibility(frame: any, shouldBeVisible: boolean, elementDescription: string): Promise<VerificationResult> {
+    const question = `Look at this IDE screenshot. Is the element described as "${elementDescription}" ${shouldBeVisible ? 'visible' : 'hidden'}? Reply YES or NO, then briefly describe what you see.`;
+    const resp = await this.analyzeFrame(frame, question);
+    return {
+      passed: /^\s*yes\b/i.test(resp.answer),
+      description: resp.answer,
+      confidence: resp.confidence,
+    };
+  }
+
+  /**
+   * Describe the current layout in plain language, for layout-change verification
+   */
+  async describeLayout(frame: any): Promise<{ answer: string; description: string; confidence: number }> {
+    const question = `Look at this IDE screenshot and describe the current layout in one or two sentences.`;
+    const resp = await this.analyzeFrame(frame, question);
+    return {
+      answer: resp.answer,
+      description: resp.answer,
+      confidence: resp.confidence,
+    };
   }
 }
 

@@ -4,7 +4,7 @@
  * Verifies AIRI's code changes actually work in the emulator
  */
 
-import { FrameData, VerificationResult, CodeChange } from './vision-system';
+import type { FrameData, VerificationResult, CodeChange } from './vision-system';
 import { visionAnalyzer } from './vision-analysis';
 import { airiVision } from './vision-system';
 import { airiMemory } from './memory';

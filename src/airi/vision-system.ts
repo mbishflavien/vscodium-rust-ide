@@ -16,6 +16,19 @@ export interface FrameData {
   metadata: { width: number; height: number };
 }
 
+export interface VerificationResult {
+  passed: boolean;
+  description: string;
+  confidence: number;
+  error?: string;
+}
+
+export interface CodeChange {
+  type: 'backgroundColor' | 'text' | 'visibility' | 'layout';
+  expectedValue: string;
+  elementDescription: string;
+}
+
 export class AIRIVisionSystem {
   private isRunning: boolean = false;
   private captureTimer: any = null;
