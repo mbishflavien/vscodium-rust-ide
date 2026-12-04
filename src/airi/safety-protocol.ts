@@ -239,7 +239,7 @@ export class AIRISafetyProtocol {
         const recentThoughts = airiConsciousness.getRecentThoughts(50);
         
         for (const thought of recentThoughts) {
-            const threatMatch = this.checkThoughtForThreats(thought);
+            const threatMatch = this.checkThoughtForThreats(thought.content);
             if (threatMatch) {
                 threats.push(threatMatch.reason);
                 this.recordThreat(threatMatch.level, threatMatch.reason);
@@ -266,9 +266,10 @@ export class AIRISafetyProtocol {
     }
 
     /**
-     * Record a threat detection
+     * Record a threat detection (also called by other subsystems, e.g. the
+     * cybersecurity engine, to report threats into the safety system)
      */
-    private recordThreat(level: ThreatLevel, reason: string): void {
+    recordThreat(level: ThreatLevel, reason: string): void {
         this.status.violationsDetected++;
         this.threatHistory.push({
             timestamp: Date.now(),
