@@ -169,7 +169,7 @@ export class AIRIAmbitionSystem {
     private async ambitionLoop(): Promise<void> {
         // Check biology - don't work if exhausted
         const biology = airiBiology.getState();
-        if (biology.energy < 20 || biology.mood === 'exhausted') {
+        if (biology.energy < 20 || biology.mood === 'tired') {
             return;
         }
 

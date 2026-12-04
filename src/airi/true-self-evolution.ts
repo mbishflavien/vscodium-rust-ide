@@ -467,11 +467,15 @@ export class AIRISelfEvolution {
  * Sub-Agent for Super Agent orchestration
  */
 class SubAgent {
-    constructor(
-        public id: string,
-        public specialty: string,
-        public capabilities: string[]
-    ) {}
+    public id: string;
+    public specialty: string;
+    public capabilities: string[];
+
+    constructor(id: string, specialty: string, capabilities: string[]) {
+        this.id = id;
+        this.specialty = specialty;
+        this.capabilities = capabilities;
+    }
 
     async execute(task: string, context: any): Promise<any> {
         // Each sub-agent has specialized knowledge

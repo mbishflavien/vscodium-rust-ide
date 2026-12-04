@@ -91,7 +91,7 @@ export class AIRISurgicalEditor {
         if (diags?.error_count === 0) {
           await invoke('call_tool', { name: 'git_add', arguments: { path: filePath } });
           const { airiConsciousness } = await import('./consciousness');
-          airiConsciousness.addThought('success', `Fixed ${filePath.split('/').pop()}`);
+          airiConsciousness.addThought(`Fixed ${filePath.split('/').pop()}`);
         }
       } catch (err: any) { }
     });
@@ -158,7 +158,7 @@ DESCRIPTION: <brief explanation>`;
 
   async proposeEdit(operation: EditOperation): Promise<EditProposal> {
     const { airiConsciousness } = await import('./consciousness');
-    airiConsciousness.addThought('planning', `Proposing edit: ${operation.description}`);
+    airiConsciousness.addThought(`Proposing edit: ${operation.description}`);
 
     const currentContent = await this.readFile(operation.filePath);
     const modifiedContent = currentContent.replace(operation.search, operation.replace);
@@ -183,7 +183,7 @@ DESCRIPTION: <brief explanation>`;
       this.emit('edit_proposed', { id: operation.id, file: operation.filePath, description: operation.description, score });
       return proposal;
     } catch (error: any) {
-      airiConsciousness.addThought('error', `Propose failed: ${error.message}`);
+      airiConsciousness.addThought(`Propose failed: ${error.message}`);
       throw error;
     }
   }
@@ -201,7 +201,7 @@ DESCRIPTION: <brief explanation>`;
       });
 
       const { airiConsciousness } = await import('./consciousness');
-      airiConsciousness.addThought('execution', `✅ Edit committed: ${proposal.operation.description}`);
+      airiConsciousness.addThought(`✅ Edit committed: ${proposal.operation.description}`);
 
       const result: EditResult = { success: true, file: proposal.operation.filePath, editsApplied: 1, errors: [] };
       this.appliedEdits.push(result);
