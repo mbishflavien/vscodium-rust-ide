@@ -6,3 +6,10 @@
 # will have schema files for capabilities auto-completion
 /gen/schemas
 /zed/
+
+# Local profiling/build-log output - never commit these
+trace-*.json
+build_output*.txt
+cargo_errors*.txt
+log.txt
+flamegraph.svg
