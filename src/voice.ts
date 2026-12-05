@@ -8,7 +8,7 @@ import { qwenTTS } from './airi/qwen-tts'; // Qwen3-TTS local fallback
 
 // ElevenLabs API key is provided at runtime via the Tauri backend's secure
 // storage (see 'get_api_keys' / 'save_api_key' below) - never hardcode it here.
-const ELEVENLABS_API_KEY = '';
+const ELEVENLABS_API_KEY: string = '';
 
 export type VoicePreset =
     | 'airi'      // Energetic anime girl
